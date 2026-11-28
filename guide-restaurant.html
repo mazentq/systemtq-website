@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شرح نظام المطاعم والكافيهات — TQ Store</title>
+<meta name="description" content="دليل مرتب لنظام المطاعم: الصالة والطاولات، الدليفري وتطبيقات الطلبات، المطبخ، المنيو، والتقارير — كل قسم بشاشاته، وما تفعله كل شاشة بالضبط.">
+<link rel="icon" href="images/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--font:"Segoe UI Variable Text","IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;--font-display:"Segoe UI Variable Display","IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;--r:8px;--rl:12px;--container:1240px}
+[data-theme="light"]{--bg:#f3f5f9;--card:#ffffff;--card-2:#f8f9fb;--stroke:rgba(0,0,0,.08);--divider:rgba(0,0,0,.08);--text:#1a1a1a;--text-2:rgba(0,0,0,.66);--text-3:rgba(0,0,0,.46);--accent:#005fb8;--accent-soft:rgba(0,95,184,.08);--on-accent:#fff;--shadow:0 2px 4px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);--acrylic:rgba(249,249,249,.86)}
+[data-theme="dark"]{--bg:#0f131a;--card:#1a1f27;--card-2:#161a21;--stroke:rgba(255,255,255,.08);--divider:rgba(255,255,255,.09);--text:#fff;--text-2:rgba(255,255,255,.78);--text-3:rgba(255,255,255,.52);--accent:#60cdff;--accent-soft:rgba(96,205,255,.1);--on-accent:#000;--shadow:0 2px 4px rgba(0,0,0,.26),0 8px 24px rgba(0,0,0,.3);--acrylic:rgba(24,28,35,.86)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+.container{max-width:var(--container);margin:0 auto;padding:0 24px}
+.ic{display:inline-block;width:20px;height:20px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;flex:none}
+/* header */
+header{position:sticky;top:0;z-index:40;background:var(--acrylic);backdrop-filter:blur(20px) saturate(1.4);border-bottom:1px solid var(--stroke)}
+header .inner{height:64px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.brand img{width:32px;height:32px;border-radius:7px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--text-3);line-height:1.2}
+.hdr-links{display:flex;gap:6px;margin-inline-start:auto;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:var(--r);font-size:14px;font-weight:600;border:1px solid var(--stroke);background:var(--card);cursor:pointer;color:var(--text);font-family:inherit}
+.btn:hover{border-color:var(--text-3)}
+.btn.accent{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.btn.icon{width:38px;padding:0;justify-content:center}
+/* hero */
+.hero{padding:56px 0 36px}
+.crumbs{font-size:14px;color:var(--text-3);margin-bottom:14px}
+.crumbs a{color:var(--accent)}
+h1{font-family:var(--font-display);font-size:clamp(30px,4vw,46px);line-height:1.25;font-weight:700}
+.hero p{margin-top:14px;font-size:18px;color:var(--text-2);max-width:820px}
+.switch{display:inline-flex;margin-top:24px;border:1px solid var(--stroke);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.switch a{padding:9px 18px;font-weight:600;font-size:14px;color:var(--text-2)}
+.switch a.on{background:var(--accent);color:var(--on-accent)}
+/* layout */
+.layout{display:grid;grid-template-columns:260px 1fr;gap:36px;align-items:start;padding-bottom:80px}
+.toc{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;background:var(--card);border:1px solid var(--stroke);border-radius:var(--rl);padding:12px}
+.toc b{display:block;font-size:13px;color:var(--text-3);padding:6px 10px}
+.toc a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:6px;font-size:14.5px;color:var(--text-2)}
+.toc a:hover{background:var(--accent-soft);color:var(--text)}
+.toc a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.toc a .n{font-size:12px;color:var(--text-3);min-width:20px;direction:ltr;text-align:start}
+/* flow */
+.flow{background:var(--card);border:1px solid var(--stroke);border-radius:var(--rl);padding:28px;margin-bottom:28px;box-shadow:var(--shadow)}
+.flow h2{font-size:22px;margin-bottom:6px}
+.flow > p{color:var(--text-2);margin-bottom:20px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:s;list-style:none}
+.steps li{counter-increment:s;background:var(--card-2);border:1px solid var(--stroke);border-radius:var(--r);padding:14px 16px;font-size:14.5px;color:var(--text-2)}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:13px;margin-bottom:8px}
+.steps li b{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
+/* sections */
+.sec{background:var(--card);border:1px solid var(--stroke);border-radius:var(--rl);margin-bottom:28px;overflow:hidden;box-shadow:var(--shadow)}
+.sec-head{display:flex;gap:16px;align-items:flex-start;padding:24px 28px;border-bottom:1px solid var(--divider)}
+.sec-head .tile{width:44px;height:44px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.sec-head .tile .ic{width:24px;height:24px}
+.sec-head h2{font-size:22px;line-height:1.35}
+.sec-head h2 small{font-size:13px;color:var(--text-3);font-weight:500;margin-inline-start:8px}
+.sec-head p{color:var(--text-2);margin-top:4px;font-size:15.5px}
+.scr{display:grid;grid-template-columns:1fr;gap:6px;padding:22px 28px;border-bottom:1px solid var(--divider)}
+.scr:last-child{border-bottom:0}
+.scr.has-img{grid-template-columns:1fr 340px;gap:28px;align-items:start}
+.scr h3{font-size:17.5px;display:flex;align-items:center;gap:10px}
+.scr h3 .tag{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 8px}
+.scr p{color:var(--text-2);margin-top:4px}
+.scr ul{margin-top:10px;padding-inline-start:20px;color:var(--text-2);font-size:15px}
+.scr li{margin:3px 0}
+.scr li::marker{color:var(--accent)}
+.scr figure{border:1px solid var(--stroke);border-radius:var(--r);overflow:hidden;cursor:zoom-in;background:var(--card-2)}
+.scr figcaption{font-size:12.5px;color:var(--text-3);padding:6px 10px;border-top:1px solid var(--stroke)}
+/* compact list (reports) */
+.mini{padding:22px 28px;border-bottom:1px solid var(--divider)}
+.mini:last-child{border-bottom:0}
+.mini h3{font-size:16.5px;margin-bottom:10px}
+.mini dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0 28px}
+.mini dl div{padding:9px 0;border-top:1px solid var(--divider)}
+.mini dt{font-weight:600;font-size:15px}
+.mini dd{color:var(--text-2);font-size:14.5px}
+.note{margin:0 28px 22px;padding:12px 16px;border-radius:var(--r);background:var(--accent-soft);color:var(--text-2);font-size:14.5px}
+.note b{color:var(--text)}
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;place-items:center;z-index:100;padding:24px;cursor:zoom-out}
+.lb.on{display:grid}
+.lb img{max-height:92vh;border-radius:8px}
+footer{border-top:1px solid var(--stroke);padding:28px 0;color:var(--text-3);font-size:14px}
+footer .inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:var(--accent)}
+.totop{position:fixed;bottom:22px;inset-inline-end:22px;width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--stroke);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--text-2)}
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .toc{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:4px}
+  .toc b{width:100%}
+  .toc a{padding:6px 10px;border:1px solid var(--stroke)}
+  .toc a .n{display:none}
+  .scr.has-img{grid-template-columns:1fr}
+  .hdr-links .hide-sm{display:none}
+}
+@media (max-width:600px){
+  .container{padding:0 16px}
+  .sec-head,.scr,.mini{padding-inline:18px}
+  .note{margin-inline:18px}
+  .mini dl{grid-template-columns:1fr}
+  .flow{padding:20px}
+}
+</style>
+</head>
+<body>
+<header><div class="container inner">
+  <a class="brand" href="index.html"><img src="images/logo.png" alt="" width="32" height="32"><span>TQ Store<small>شرح البرنامج</small></span></a>
+  <div class="hdr-links">
+    <a class="btn hide-sm" href="index.html"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/home_24_regular.svg)"></i>الموقع</a>
+    <a class="btn hide-sm" href="guide-retail.html">شرح المبيعات</a>
+    <button class="btn icon" id="themeBtn" aria-label="الوضع الفاتح / الداكن"><i class="ic" id="themeIcon"></i></button>
+    <a class="btn accent" href="index.html#download"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/arrow_download_24_regular.svg)"></i>تحميل</a>
+  </div>
+</div></header>
+<main class="container">
+  <div class="hero">
+    <div class="crumbs"><a href="index.html">الرئيسية</a> ‹ شرح البرنامج ‹ نظام المطاعم</div>
+    <h1>شرح نظام المطاعم والكافيهات</h1>
+    <p>دليل مرتب لنظام المطاعم: الصالة والطاولات، الدليفري وتطبيقات الطلبات، المطبخ، المنيو، والتقارير — كل قسم بشاشاته، وما تفعله كل شاشة بالضبط.</p>
+    <div class="switch"><a href="guide-retail.html">نظام المبيعات (المحلات)</a><a href="guide-restaurant.html" class="on">نظام المطاعم والكافيهات</a></div>
+  </div>
+  <div class="layout">
+    <nav class="toc" aria-label="فهرس الشرح"><b>الأقسام</b><a href="#home"><span class="n">01</span>الرئيسية</a><a href="#sales"><span class="n">02</span>المبيعات</a><a href="#floor"><span class="n">03</span>الصالة</a><a href="#delivery"><span class="n">04</span>التوصيل والتطبيقات</a><a href="#kitchen"><span class="n">05</span>المطبخ</a><a href="#menu"><span class="n">06</span>المنيو</a><a href="#reports"><span class="n">07</span>تقارير المطعم</a><a href="#resto-settings"><span class="n">08</span>إعدادات المطعم</a><a href="#shared"><span class="n">09</span>الأقسام المشتركة مع نظام المبيعات</a></nav>
+    <div>
+      <div class="flow"><h2>كيف يمشي يوم المطعم</h2><p>دورة العمل اليومية من فتح اليوم حتى تقفيله، وكل خطوة لها شاشتها في البرنامج.</p><ol class="steps"><li><b>بداية اليوم</b>المدير يفتح يوم العمل، وأرقام الطلبات تبدأ من جديد.</li><li><b>فتح الوردية</b>كل كاشير يفتح ورديته بمبلغ الدرج داخل اليوم المفتوح.</li><li><b>تسجيل الطلبات</b>صالة أو تيك أواي أو دليفري أو تطبيقات، من شاشة البيع أو من موبايل الكابتن.</li><li><b>المطبخ</b>الطلب يصل لكل قسم في المطبخ مطبوعًا أو على شاشة المطبخ.</li><li><b>التقديم والدفع</b>شيك الطاولة ثم الدفع كاش أو فيزا أو مقسم بين الضيوف.</li><li><b>الدليفري</b>تخصيص الطلب للطيار، ثم محاسبته على ما حصّله.</li><li><b>إغلاق الوردية</b>عدّ النقدية ومطابقتها وتقرير الإغلاق.</li><li><b>تقفيل اليوم</b>بعد إغلاق كل الورديات يُقفل اليوم ويُطبع ملخصه.</li></ol></div>
+      <section class="sec" id="home"><div class="sec-head"><span class="tile"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/home_24_regular.svg)"></i></span><div><h2>الرئيسية<small>1 شاشة</small></h2><p>لوحة متابعة المطعم لحظة بلحظة.</p></div></div><div class="scr has-img"><div><h3>الرئيسية</h3><p>مبيعات اليوم وعدد الطلبات حسب النوع (صالة، تيك أواي، دليفري، تطبيقات)، الطاولات المشغولة، والطلبات المتأخرة في المطبخ، مع اختصارات للشاشات الأساسية.</p></div><figure><img src="images/resto-home-dark.jpg" alt="الرئيسية" loading="lazy" width="1920" height="1080"><figcaption>الرئيسية — اضغط للتكبير</figcaption></figure></div></section><section class="sec" id="sales"><div class="sec-head"><span class="tile"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/receipt_24_regular.svg)"></i></span><div><h2>المبيعات<small>7 شاشة</small></h2><p>شاشة البيع وما حولها: الطلبات، المرتجعات، الكوبونات، الكروت، اليوم والورديات.</p></div></div><div class="scr has-img"><div><h3>شاشة بيع المطعم</h3><p>الشاشة التي يعمل عليها الكاشير طوال اليوم، مصممة للمس وسرعة الطلب.</p><ul><li>اختيار نوع الطلب: صالة، تيك أواي، دليفري، سيارات (درايف ثرو)، تطبيقات الطلبات.</li><li>الأقسام ثم الأصناف بمقاساتها، والإضافات والصوصات الإلزامية والاختيارية، وملاحظات لكل صنف.</li><li>إرسال الطلب للمطبخ، ثم إضافة أصناف أو إلغاؤها بسبب وبصلاحية (يُطبع للمطبخ تذكرة إضافة أو إلغاء).</li><li>نقل الطاولة ودمجها وتقسيم الحساب بين الضيوف، وطباعة شيك الطاولة قبل الدفع.</li><li>خدمة الصالة والحد الأدنى للفرد، الخصومات، الضيافة، الكوبونات، كروت الهدايا، ونقاط الولاء.</li><li>الدفع كاش أو فيزا أو محفظة أو مقسم، والطلبات المعلقة والمحفوظة.</li><li>يعمل بالكامل بدون اتصال بالسيرفر، وتُرفع العمليات بترتيبها عند عودة الاتصال.</li></ul></div><figure><img src="images/resto-pos-dark.jpg" alt="شاشة بيع المطعم" loading="lazy" width="1920" height="1080"><figcaption>شاشة بيع المطعم — اضغط للتكبير</figcaption></figure></div><div class="scr"><div><h3>طلبات اليوم</h3><p>كل طلبات اليوم المفتوح (أو طلبات ورديتك فقط) بالنوع والرقم والطاولة والحالة والإجمالي؛ ومنها إعادة الطباعة أو فتح الطلب أو إلغاؤه بالصلاحية.</p></div></div><div class="scr"><div><h3>المرتجعات</h3><p>إرجاع طلب كامل أو أصناف منه بعد الدفع، برد المبلغ أو خصمه، مع تسجيل السبب ومن قام به.</p></div></div><div class="scr"><div><h3>كوبونات الخصم</h3><p>كوبونات بشروطها (نسبة أو مبلغ، حد أدنى، مدة، عدد مرات) يطبقها الكاشير على الطلب.</p></div></div><div class="scr"><div><h3>كروت الهدايا</h3><p>بيع كارت هدية بمبلغ وشحنه واستخدامه كوسيلة دفع في الطلب.</p></div></div><div class="scr"><div><h3>بداية وتقفيل اليوم</h3><p>فتح يوم العمل (لا تُفتح وردية خارج يوم مفتوح، وأرقام الطلبات تُعد داخله)، وتقفيله بعد إغلاق كل الورديات مع ملخص اليوم.</p></div></div><div class="scr has-img"><div><h3>الورديات</h3><p>فتح وردية الكاشير بمبلغ الدرج، وإغلاقها بعد عدّ النقدية: الوارد والصادر والخزينة والعجز أو الزيادة، وطباعة تقرير الإغلاق.</p></div><figure><img src="images/shift-close-dark.jpg" alt="الورديات" loading="lazy" width="1920" height="1080"><figcaption>الورديات — اضغط للتكبير</figcaption></figure></div></section><section class="sec" id="floor"><div class="sec-head"><span class="tile"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/table_24_regular.svg)"></i></span><div><h2>الصالة<small>3 شاشة</small></h2><p>تنظيم الصالة: الأماكن والطاولات، الكباتن، والحجوزات.</p></div></div><div class="scr has-img"><div><h3>الأماكن والطاولات</h3><p>مناطق الصالة (داخلي، تراس، VIP…) بخدمة كل منطقة والحد الأدنى للفرد، والطاولات مرسومة على خريطة تُرتب بالسحب.</p><ul><li>حالة كل طاولة بلون: فارغة، مشغولة، طُبع شيكها، محجوزة.</li><li>عدد الكراسي وإعدادات خاصة لكل طاولة.</li></ul></div><figure><img src="images/resto-floor-dark.jpg" alt="الأماكن والطاولات" loading="lazy" width="1920" height="1080"><figcaption>الأماكن والطاولات — اضغط للتكبير</figcaption></figure></div><div class="scr has-img"><div><h3>كباتن الأوردر</h3><p>الكباتن الذين يأخذون طلبات الصالة، وكل كابتن بالطاولات المسؤول عنها، وكود خاص يدخل به على جهاز مشترك أو من تطبيق الموبايل.</p></div><figure><img src="images/resto-table-menu-dark.jpg" alt="كباتن الأوردر" loading="lazy" width="1920" height="1080"><figcaption>كباتن الأوردر — اضغط للتكبير</figcaption></figure></div><div class="scr has-img"><div><h3>الحجوزات وقائمة الانتظار</h3><p>حجوزات الطاولات بالموعد وعدد الأفراد (لا تُحجز طاولة مرتين في نفس الوقت)، وقائمة انتظار للزبائن الحاضرين بمدة انتظار كل منهم.</p></div><figure><img src="images/reservations-dark.jpg" alt="الحجوزات وقائمة الانتظار" loading="lazy" width="1920" height="1080"><figcaption>الحجوزات وقائمة الانتظار — اضغط للتكبير</figcaption></figure></div></section><section class="sec" id="delivery"><div class="sec-head"><span class="tile"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/vehicle_truck_profile_24_regular.svg)"></i></span><div><h2>التوصيل والتطبيقات<small>5 شاشة</small></h2><p>الدليفري من استلام الطلب حتى محاسبة الطيار، وتطبيقات الطلبات وتسويتها.</p></div></div><div class="scr has-img"><div><h3>تخصيص الدليفري</h3><p>لوحة الدليفري: الطلبات في المطبخ، الجاهزة، والخارجة مع طيار — بالمنطقة والإجمالي والوقت؛ وتخصيص الطلب للطيار المتاح بضغطة.</p><ul><li>تتبع موقع الطيار من تطبيق الموبايل.</li><li>تمييز الطلبات المدفوعة مسبقًا.</li></ul></div><figure><img src="images/delivery-dark.jpg" alt="تخصيص الدليفري" loading="lazy" width="1920" height="1080"><figcaption>تخصيص الدليفري — اضغط للتكبير</figcaption></figure></div><div class="scr"><div><h3>محاسبة الدليفري</h3><p>طلبات الطيار غير المحاسَب عليها وكيف حُصّل كل طلب (كاش، محفظة، مدفوع مسبقًا)، والعهدة ونصيب الطيار، ثم استلام المبلغ وتسويته.</p></div></div><div class="scr"><div><h3>مناطق التوصيل</h3><p>مناطق التوصيل ورسوم كل منطقة، تُضاف تلقائيًا على طلب الدليفري.</p></div></div><div class="scr"><div><h3>تطبيقات الطلبات</h3><p>تطبيقات مثل طلبات وهنقرستيشن: نسبة العمولة، وطريقة تسعير المنيو لها (نفس السعر / قائمة خاصة / السعر + نسبة)، وهل رقم طلب التطبيق إلزامي.</p></div></div><div class="scr"><div><h3>تسوية التطبيقات</h3><p>طلبات كل تطبيق في فترة: المستحق لك عليه وعمولته، ثم تسجيل التحويل الذي وصلك منه.</p></div></div></section><section class="sec" id="kitchen"><div class="sec-head"><span class="tile"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/food_24_regular.svg)"></i></span><div><h2>المطبخ<small>4 شاشة</small></h2><p>وصول الطلب للمطبخ، والنداء على العملاء، وقياس سرعة التحضير.</p></div></div><div class="scr has-img"><div><h3>شاشة المطبخ</h3><p>بدل الورق: كل طلب يظهر كبطاقة لكل قسم من المطبخ، الأقدم أولًا، بلون نوع الطلب ورقمه الكبير والطاولة أو العميل، وعداد وقت يتغير لونه عند التأخير.</p><ul><li>تعليم صنف أو الطلب كله «جاهز».</li><li>الإضافات والإلغاءات تظهر بوضوح على نفس البطاقة.</li></ul></div><figure><img src="images/kitchen-dark.jpg" alt="شاشة المطبخ" loading="lazy" width="1920" height="1080"><figcaption>شاشة المطبخ — اضغط للتكبير</figcaption></figure></div><div class="scr"><div><h3>شاشة نداء العملاء</h3><p>شاشة في الصالة (على شاشة ثانية) تعرض أرقام الطلبات قيد التحضير والجاهزة للاستلام للتيك أواي والسيارات والتطبيقات.</p></div></div><div class="scr"><div><h3>أزمنة التحضير</h3><p>متوسط وأطول زمن تحضير لكل قسم في المطبخ ولكل صنف خلال فترة.</p></div></div><div class="scr"><div><h3>أقسام المطبخ</h3><p>أقسام المطبخ (مشويات، بيتزا، مشروبات…) وأي أقسام المنيو تُرسل أصنافها لكل قسم وطابعته.</p></div></div></section><section class="sec" id="menu"><div class="sec-head"><span class="tile"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/book_open_24_regular.svg)"></i></span><div><h2>المنيو<small>4 شاشة</small></h2><p>بناء المنيو: الأقسام، الأصناف بمقاساتها، الإضافات، والوصفات.</p></div></div><div class="scr has-img"><div><h3>أقسام المطعم</h3><p>أقسام المنيو الرئيسية والفرعية بترتيبها وألوانها كما تظهر في شاشة البيع.</p></div><figure><img src="images/categories-dark.jpg" alt="أقسام المطعم" loading="lazy" width="1920" height="1080"><figcaption>أقسام المطعم — اضغط للتكبير</figcaption></figure></div><div class="scr"><div><h3>أصناف المنيو</h3><p>تكويد سريع لأصناف المنيو: كل صنف بمقاساته (صغير، وسط، كبير) وسعر كل مقاس، وسعر مختلف لكل نوع طلب أو لكل تطبيق إن أردت.</p></div></div><div class="scr"><div><h3>المنيوهات والإضافات</h3><p>المنيوهات (فطار، غداء… بوقت ظهور اختياري)، ومجموعات الإضافات المرتبطة بالأصناف — مثل «اختر الصوص» إلزامية و«إضافات» اختيارية بأسعارها.</p></div></div><div class="scr"><div><h3>الوصفات</h3><p>مكونات كل طبق وكمياتها؛ عند بيع الطبق تُخصم الخامات من المخزون، فتعرف تكلفة الطبق الحقيقية واستهلاك الخامات.</p></div></div></section><section class="sec" id="reports"><div class="sec-head"><span class="tile"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/data_bar_vertical_24_regular.svg)"></i></span><div><h2>تقارير المطعم<small>21 شاشة</small></h2><p>كل تقرير يُفلتر بالفترة، ويُبحث في أعمدته، ويُطبع A4 أو يُصدَّر إكسيل.</p></div></div><div class="scr has-img"><div><h3>ذكاء الأعمال</h3><p>مؤشر صحة المطعم، أسباب تغير الربح، اتجاهات المبيعات والتوقعات، تكلفة الطعام، ومصفوفة المنيو (النجوم والأصناف الضعيفة) مع توصيات.</p></div><figure><img src="images/resto-analytics-dark.jpg" alt="ذكاء الأعمال" loading="lazy" width="1920" height="1080"><figcaption>ذكاء الأعمال — اضغط للتكبير</figcaption></figure></div><div class="scr"><div><h3>مركز الذكاء والتحليل المتقدم</h3><p>تحليلات أعمق: كشف المخاطر والعمليات المشبوهة، توقع الطلب، احتياج الشراء، الهدر، أداء المطبخ، التسعير، و«ماذا لو».</p></div></div><div class="mini"><h3>تقارير المطعم</h3><dl><div><dt>مبيعات المطعم</dt><dd>كل فواتير الفترة حسب نوع الطلب.</dd></div><div><dt>فواتير الوردية</dt><dd>فواتير ورديتك المفتوحة، أو اليوم كله بالصلاحية.</dd></div><div><dt>مرتجعات المطعم</dt><dd>كل المرتجعات بأسبابها.</dd></div><div><dt>مبيعات الأصناف</dt><dd>مبيعات كل صنف أو قسم بالمرتجع والتكلفة والربح ونسبة كل منها.</dd></div><div><dt>الأكثر مبيعًا</dt><dd>أعلى الأصناف كمية أو إيرادًا أو ربحًا، والأقل مبيعًا.</dd></div><div><dt>تقارير الكاشيرات</dt><dd>عمل كل كاشير أو كل وردية في الفترة.</dd></div><div><dt>تقارير الدليفري</dt><dd>طلبات كل طيار وأوقاته وما حصّله.</dd></div><div><dt>أرباح المطعم</dt><dd>المبيعات والتكلفة ومجمل الربح باليوم أو نوع الطلب أو القسم أو الصنف.</dd></div><div><dt>الخامات والاستهلاك</dt><dd>مشتريات كل خامة واستهلاكها في الأطباق والتالف والرصيد وكم يومًا يكفي.</dd></div><div><dt>تحليلات المطعم</dt><dd>المبيعات حسب نوع الطلب والتطبيق والطاولة والكابتن، والإلغاءات والخصومات والضيافة وأداء الطيارين.</dd></div></dl></div><div class="mini"><h3>تقارير التحليل المشتركة</h3><dl><div><dt>أوقات البيع</dt><dd>ساعات وأيام الذروة والهدوء.</dd></div><div><dt>مقارنة الفترات</dt><dd>الفترة مقابل السابقة أو نفس الفترة من العام الماضي.</dd></div><div><dt>تحليل الأصناف</dt><dd>تصنيف ABC ومساهمة كل صنف.</dd></div><div><dt>الخصومات والإلغاءات</dt><dd>كل خصم وإلغاء وتعديل ومن قام به.</dd></div><div><dt>التعديلات والمحذوفات</dt><dd>الطلبات التي عُدلت أو حُذفت والأصناف قبل وبعد.</dd></div><div><dt>تحليل العملاء</dt><dd>من يطلب وكم ومتى، ومن توقف.</dd></div><div><dt>طرق الدفع</dt><dd>المحصَّل في كل حساب والآجل.</dd></div><div><dt>تقرير إغلاق الورديات</dt><dd>كل وردية وأرقامها والعجز والزيادة.</dd></div><div><dt>استهلاك الوصفات</dt><dd>ما استهلكته الأطباق المباعة من خامات.</dd></div></dl></div></section><section class="sec" id="resto-settings"><div class="sec-head"><span class="tile"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/settings_24_regular.svg)"></i></span><div><h2>إعدادات المطعم<small>4 شاشة</small></h2><p>تشكيل المطعم على طريقة عملك: أنواع الطلبات، الطباعة، وشكل الشاشة والفواتير.</p></div></div><div class="scr"><div><h3>إعدادات المطعم</h3><p>أنواع الطلبات المستخدمة وبادئة رقم كل نوع، تصفير الأرقام يوميًا، التسعير حسب نوع الطلب، عدد الضيوف والحد الأدنى للفرد، اختيار الكابتن، وقواعد تقفيل اليوم.</p></div></div><div class="scr"><div><h3>إعدادات طباعة المطعم</h3><p>طابعة كل مستخدم أو الإعداد العام: طابعة الكاشير، وطباعة المطبخ (من الكاشير فقط / طابعة واحدة / طابعة لكل قسم)، وعدد النسخ.</p></div></div><div class="scr has-img"><div><h3>تصميم شاشة بيع المطعم</h3><p>ما تعرضه شاشة البيع وكيف: بيانات الرأس، الأزرار المساعدة، عمود الأقسام، وحجم وشكل بطاقات الأصناف، مع معاينة.</p></div><figure><img src="images/pos-layout-dark.jpg" alt="تصميم شاشة بيع المطعم" loading="lazy" width="1920" height="1080"><figcaption>تصميم شاشة بيع المطعم — اضغط للتكبير</figcaption></figure></div><div class="scr has-img"><div><h3>تصميم فواتير المطعم</h3><p>شكل كل ورقة: فاتورة العميل، تذاكر المطبخ (جديد / إضافة / إلغاء)، شيك الطاولة، وإيصال الدليفري، مع معاينة فورية.</p></div><figure><img src="images/receipt-layout-dark.jpg" alt="تصميم فواتير المطعم" loading="lazy" width="1920" height="1080"><figcaption>تصميم فواتير المطعم — اضغط للتكبير</figcaption></figure></div></section><section class="sec" id="shared"><div class="sec-head"><span class="tile"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/apps_24_regular.svg)"></i></span><div><h2>الأقسام المشتركة مع نظام المبيعات<small>9 شاشة</small></h2><p>هذه الأقسام موجودة في المطعم بنفس طريقة عملها في نظام المبيعات، وشرحها التفصيلي في صفحة نظام المبيعات.</p></div></div><div class="mini"><h3>الأقسام وما تستخدمها له في المطعم</h3><dl><div><dt>المشتريات</dt><dd>شراء الخامات من الموردين ومرتجعاتها — تدخل المخزن بمتوسط التكلفة.</dd></div><div><dt>الأصناف</dt><dd>الخامات ووحداتها (كيلو، لتر، علبة) والعروض والخصومات.</dd></div><div><dt>المخزون</dt><dd>المخازن، التحويل، الجرد، التالف، ونقص الخامات وصلاحيتها.</dd></div><div><dt>العملاء</dt><dd>بيانات العملاء وعناوين الدليفري، الحسابات الآجلة، ونقاط الولاء.</dd></div><div><dt>الموردين</dt><dd>الموردون وكشوف حساباتهم والمدفوعات لهم.</dd></div><div><dt>الماليات والحسابات</dt><dd>الخزائن والبنوك، المصروفات، الأرباح والخسائر، الضريبة والفاتورة الإلكترونية.</dd></div><div><dt>الموارد البشرية</dt><dd>الموظفون، الرواتب، السلف، الحضور والانصراف بالباركود.</dd></div><div><dt>التنبيهات</dt><dd>نقص الخامات وقرب انتهاء صلاحيتها ومدفوعات الموردين.</dd></div><div><dt>الإعدادات</dt><dd>بيانات الشركة، الضريبة، المستخدمون وصلاحيات المطعم الجاهزة (كاشير، مشرف، مطبخ، كابتن)، النسخ الاحتياطي.</dd></div></dl></div><div class="note"><b>للتفصيل:</b> شرح كل شاشة من هذه الأقسام في <a href="guide-retail.html" style="color:var(--accent);font-weight:600">صفحة نظام المبيعات</a>.</div></section>
+    </div>
+  </div>
+</main>
+<footer><div class="container inner"><span>شرح البرنامج — يتحدث مع كل إصدار جديد</span><span>© 2026 TQ Store — <a href="https://wa.me/201067041806" target="_blank" rel="noopener">تواصل على واتساب</a></span></div></footer>
+<a class="totop" href="#" aria-label="لأعلى"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/arrow_up_24_regular.svg)"></i></a>
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+(function(){
+  var root=document.documentElement;
+  function apply(t){root.setAttribute('data-theme',t);var i=document.getElementById('themeIcon');if(i)i.style.setProperty('--i','url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/'+(t==='dark'?'weather_sunny':'weather_moon')+'_24_regular.svg)');}
+  var saved=null;try{saved=localStorage.getItem('tq-theme');}catch(e){}
+  apply(saved||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+  document.getElementById('themeBtn').addEventListener('click',function(){var t=root.getAttribute('data-theme')==='dark'?'light':'dark';apply(t);try{localStorage.setItem('tq-theme',t);}catch(e){}});
+  var lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+  document.querySelectorAll('.scr figure img').forEach(function(im){im.parentNode.addEventListener('click',function(){lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('on');});});
+  lb.addEventListener('click',function(){lb.classList.remove('on');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on');});
+  var links=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function spy(){var y=window.scrollY+120,cur=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i;});links.forEach(function(a,i){a.classList.toggle('on',i===cur);});}
+  window.addEventListener('scroll',spy,{passive:true});spy();
+})();
+</script>
+</body>
+</html>
