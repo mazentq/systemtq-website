@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant &amp; Café System Guide — TQ Store</title>
+<meta name="description" content="A structured guide to the restaurant system: the floor and tables, delivery and ordering apps, the kitchen, the menu and the reports — every section with its screens, and exactly what each screen does.">
+<link rel="icon" href="../images/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--font:"Segoe UI Variable Text","IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;--font-display:"Segoe UI Variable Display","IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;--r:8px;--rl:12px;--container:1240px}
+[data-theme="light"]{--bg:#f3f5f9;--card:#ffffff;--card-2:#f8f9fb;--stroke:rgba(0,0,0,.08);--divider:rgba(0,0,0,.08);--text:#1a1a1a;--text-2:rgba(0,0,0,.66);--text-3:rgba(0,0,0,.46);--accent:#005fb8;--accent-soft:rgba(0,95,184,.08);--on-accent:#fff;--shadow:0 2px 4px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);--acrylic:rgba(249,249,249,.86)}
+[data-theme="dark"]{--bg:#0f131a;--card:#1a1f27;--card-2:#161a21;--stroke:rgba(255,255,255,.08);--divider:rgba(255,255,255,.09);--text:#fff;--text-2:rgba(255,255,255,.78);--text-3:rgba(255,255,255,.52);--accent:#60cdff;--accent-soft:rgba(96,205,255,.1);--on-accent:#000;--shadow:0 2px 4px rgba(0,0,0,.26),0 8px 24px rgba(0,0,0,.3);--acrylic:rgba(24,28,35,.86)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+.container{max-width:var(--container);margin:0 auto;padding:0 24px}
+.ic{display:inline-block;width:20px;height:20px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;flex:none}
+/* header */
+header{position:sticky;top:0;z-index:40;background:var(--acrylic);backdrop-filter:blur(20px) saturate(1.4);border-bottom:1px solid var(--stroke)}
+header .inner{height:64px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.brand img{width:32px;height:32px;border-radius:7px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--text-3);line-height:1.2}
+.hdr-links{display:flex;gap:6px;margin-inline-start:auto;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:var(--r);font-size:14px;font-weight:600;border:1px solid var(--stroke);background:var(--card);cursor:pointer;color:var(--text);font-family:inherit}
+.btn:hover{border-color:var(--text-3)}
+.btn.accent{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.btn.icon{width:38px;padding:0;justify-content:center}
+/* hero */
+.hero{padding:56px 0 36px}
+.crumbs{font-size:14px;color:var(--text-3);margin-bottom:14px}
+.crumbs a{color:var(--accent)}
+h1{font-family:var(--font-display);font-size:clamp(30px,4vw,46px);line-height:1.25;font-weight:700}
+.hero p{margin-top:14px;font-size:18px;color:var(--text-2);max-width:820px}
+.switch{display:inline-flex;margin-top:24px;border:1px solid var(--stroke);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.switch a{padding:9px 18px;font-weight:600;font-size:14px;color:var(--text-2)}
+.switch a.on{background:var(--accent);color:var(--on-accent)}
+/* layout */
+.layout{display:grid;grid-template-columns:260px 1fr;gap:36px;align-items:start;padding-bottom:80px}
+.toc{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;background:var(--card);border:1px solid var(--stroke);border-radius:var(--rl);padding:12px}
+.toc b{display:block;font-size:13px;color:var(--text-3);padding:6px 10px}
+.toc a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:6px;font-size:14.5px;color:var(--text-2)}
+.toc a:hover{background:var(--accent-soft);color:var(--text)}
+.toc a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.toc a .n{font-size:12px;color:var(--text-3);min-width:20px;direction:ltr;text-align:start}
+/* flow */
+.flow{background:var(--card);border:1px solid var(--stroke);border-radius:var(--rl);padding:28px;margin-bottom:28px;box-shadow:var(--shadow)}
+.flow h2{font-size:22px;margin-bottom:6px}
+.flow > p{color:var(--text-2);margin-bottom:20px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:s;list-style:none}
+.steps li{counter-increment:s;background:var(--card-2);border:1px solid var(--stroke);border-radius:var(--r);padding:14px 16px;font-size:14.5px;color:var(--text-2)}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:13px;margin-bottom:8px}
+.steps li b{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
+/* sections */
+.sec{background:var(--card);border:1px solid var(--stroke);border-radius:var(--rl);margin-bottom:28px;overflow:hidden;box-shadow:var(--shadow)}
+.sec-head{display:flex;gap:16px;align-items:flex-start;padding:24px 28px;border-bottom:1px solid var(--divider)}
+.sec-head .tile{width:44px;height:44px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.sec-head .tile .ic{width:24px;height:24px}
+.sec-head h2{font-size:22px;line-height:1.35}
+.sec-head h2 small{font-size:13px;color:var(--text-3);font-weight:500;margin-inline-start:8px}
+.sec-head p{color:var(--text-2);margin-top:4px;font-size:15.5px}
+.scr{display:grid;grid-template-columns:1fr;gap:6px;padding:22px 28px;border-bottom:1px solid var(--divider)}
+.scr:last-child{border-bottom:0}
+.scr.has-img{grid-template-columns:1fr 340px;gap:28px;align-items:start}
+.scr h3{font-size:17.5px;display:flex;align-items:center;gap:10px}
+.scr h3 .tag{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 8px}
+.scr p{color:var(--text-2);margin-top:4px}
+.scr ul{margin-top:10px;padding-inline-start:20px;color:var(--text-2);font-size:15px}
+.scr li{margin:3px 0}
+.scr li::marker{color:var(--accent)}
+.scr figure{border:1px solid var(--stroke);border-radius:var(--r);overflow:hidden;cursor:zoom-in;background:var(--card-2)}
+.scr figcaption{font-size:12.5px;color:var(--text-3);padding:6px 10px;border-top:1px solid var(--stroke)}
+/* compact list (reports) */
+.mini{padding:22px 28px;border-bottom:1px solid var(--divider)}
+.mini:last-child{border-bottom:0}
+.mini h3{font-size:16.5px;margin-bottom:10px}
+.mini dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0 28px}
+.mini dl div{padding:9px 0;border-top:1px solid var(--divider)}
+.mini dt{font-weight:600;font-size:15px}
+.mini dd{color:var(--text-2);font-size:14.5px}
+.note{margin:0 28px 22px;padding:12px 16px;border-radius:var(--r);background:var(--accent-soft);color:var(--text-2);font-size:14.5px}
+.note b{color:var(--text)}
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;place-items:center;z-index:100;padding:24px;cursor:zoom-out}
+.lb.on{display:grid}
+.lb img{max-height:92vh;border-radius:8px}
+footer{border-top:1px solid var(--stroke);padding:28px 0;color:var(--text-3);font-size:14px}
+footer .inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:var(--accent)}
+.totop{position:fixed;bottom:22px;inset-inline-end:22px;width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--stroke);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--text-2)}
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .toc{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:4px}
+  .toc b{width:100%}
+  .toc a{padding:6px 10px;border:1px solid var(--stroke)}
+  .toc a .n{display:none}
+  .scr.has-img{grid-template-columns:1fr}
+  .hdr-links .hide-sm{display:none}
+}
+@media (max-width:600px){
+  .container{padding:0 16px}
+  .sec-head,.scr,.mini{padding-inline:18px}
+  .note{margin-inline:18px}
+  .mini dl{grid-template-columns:1fr}
+  .flow{padding:20px}
+}
+</style>
+</head>
+<body>
+<header><div class="container inner">
+  <a class="brand" href="index.html"><img src="../images/logo.png" alt="" width="32" height="32"><span>TQ Store<small>User guide</small></span></a>
+  <div class="hdr-links">
+    <a class="btn hide-sm" href="index.html"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/home_24_regular.svg)"></i>Website</a>
+    <a class="btn hide-sm" href="guide-retail.html">Retail guide</a>
+    <button class="btn icon" id="themeBtn" aria-label="Light / dark mode"><i class="ic" id="themeIcon"></i></button>
+    <a class="btn accent" href="index.html#download"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/arrow_download_24_regular.svg)"></i>Download</a>
+  </div>
+</div></header>
+<main class="container">
+  <div class="hero">
+    <div class="crumbs"><a href="index.html">Home</a> › User guide › Restaurant system</div>
+    <h1>Restaurant &amp; Café System Guide</h1>
+    <p>A structured guide to the restaurant system: the floor and tables, delivery and ordering apps, the kitchen, the menu and the reports — every section with its screens, and exactly what each screen does.</p>
+    <div class="switch"><a href="guide-retail.html">Retail system (shops)</a><a href="guide-restaurant.html" class="on">Restaurants & cafés</a></div>
+  </div>
+  <div class="layout">
+    <nav class="toc" aria-label="Guide contents"><b>Sections</b><a href="#home"><span class="n">01</span>Home</a><a href="#sales"><span class="n">02</span>Sales</a><a href="#floor"><span class="n">03</span>Floor</a><a href="#delivery"><span class="n">04</span>Delivery &amp; apps</a><a href="#kitchen"><span class="n">05</span>Kitchen</a><a href="#menu"><span class="n">06</span>Menu</a><a href="#reports"><span class="n">07</span>Restaurant reports</a><a href="#resto-settings"><span class="n">08</span>Restaurant settings</a><a href="#shared"><span class="n">09</span>Sections shared with the retail system</a></nav>
+    <div>
+      <div class="flow"><h2>How a restaurant day runs</h2><p>The daily cycle from opening the day to closing it — each step has its own screen in the program.</p><ol class="steps"><li><b>Open the day</b>The manager opens the business day and order numbers start again.</li><li><b>Open the shift</b>Each cashier opens a shift with the drawer float inside the open day.</li><li><b>Take orders</b>Dine-in, take-away, delivery or apps — from the sales screen or the captain&#x27;s phone.</li><li><b>Kitchen</b>The order reaches each kitchen station, printed or on the kitchen display.</li><li><b>Serve and pay</b>The table check, then payment by cash, card or split between guests.</li><li><b>Delivery</b>Assign the order to a driver, then settle with the driver for what was collected.</li><li><b>Close the shift</b>Count and match the cash, and the closing report.</li><li><b>Close the day</b>Once every shift is closed the day is closed and its summary printed.</li></ol></div>
+      <section class="sec" id="home"><div class="sec-head"><span class="tile"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/home_24_regular.svg)"></i></span><div><h2>Home<small>1 screens</small></h2><p>The restaurant&#x27;s live dashboard.</p></div></div><div class="scr has-img"><div><h3>Home</h3><p>Today&#x27;s sales and orders by type (dine-in, take-away, delivery, apps), occupied tables and orders running late in the kitchen, with shortcuts to the main screens.</p></div><figure><img src="../images/en/resto-home-dark.jpg" alt="Home" loading="lazy" width="1920" height="1080"><figcaption>Home — click to enlarge</figcaption></figure></div></section><section class="sec" id="sales"><div class="sec-head"><span class="tile"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/receipt_24_regular.svg)"></i></span><div><h2>Sales<small>7 screens</small></h2><p>The sales screen and what surrounds it: orders, returns, coupons, cards, the day and shifts.</p></div></div><div class="scr has-img"><div><h3>Restaurant sales screen</h3><p>The screen the cashier works on all day, built for touch and fast ordering.</p><ul><li>Choose the order type: dine-in, take-away, delivery, drive-thru, ordering apps.</li><li>Categories, then items with their sizes, required and optional add-ons and sauces, and a note per item.</li><li>Send the order to the kitchen, then add or void items with a reason and permission (the kitchen gets an addition or void ticket).</li><li>Move and merge tables, split the bill between guests, and print the table check before payment.</li><li>Service charge and minimum per guest, discounts, hospitality, coupons, gift cards and loyalty points.</li><li>Pay by cash, card, wallet or split; held and saved orders.</li><li>Works fully without a server connection; operations upload in order when it is back.</li></ul></div><figure><img src="../images/en/resto-pos-dark.jpg" alt="Restaurant sales screen" loading="lazy" width="1920" height="1080"><figcaption>Restaurant sales screen — click to enlarge</figcaption></figure></div><div class="scr"><div><h3>Today&#x27;s orders</h3><p>All orders of the open day (or only your shift&#x27;s) with type, number, table, status and total; reprint, open or cancel them with permission.</p></div></div><div class="scr"><div><h3>Returns</h3><p>Return a whole order or some of its items after payment, refunding or deducting the amount, with the reason and who did it.</p></div></div><div class="scr"><div><h3>Discount coupons</h3><p>Coupons with their terms (percentage or amount, minimum, period, number of uses) applied by the cashier to the order.</p></div></div><div class="scr"><div><h3>Gift cards</h3><p>Sell a gift card for an amount, top it up and use it as a payment method on the order.</p></div></div><div class="scr"><div><h3>Open &amp; close the day</h3><p>Open the business day (no shift opens outside an open day, and order numbers count within it), and close it after every shift is closed, with the day summary.</p></div></div><div class="scr has-img"><div><h3>Shifts</h3><p>Open the cashier&#x27;s shift with the drawer float and close it after counting the cash: money in, money out, cash balance, shortage or surplus, and the closing report.</p></div><figure><img src="../images/en/shift-close-dark.jpg" alt="Shifts" loading="lazy" width="1920" height="1080"><figcaption>Shifts — click to enlarge</figcaption></figure></div></section><section class="sec" id="floor"><div class="sec-head"><span class="tile"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/table_24_regular.svg)"></i></span><div><h2>Floor<small>3 screens</small></h2><p>Organising the floor: areas and tables, captains and reservations.</p></div></div><div class="scr has-img"><div><h3>Areas &amp; tables</h3><p>Dining areas (indoor, terrace, VIP…) with each area’s service charge and minimum per guest, and the tables drawn on a floor map arranged by dragging.</p><ul><li>Each table&#x27;s status by colour: free, occupied, check printed, reserved.</li><li>Number of seats and each table’s own settings.</li></ul></div><figure><img src="../images/en/resto-floor-dark.jpg" alt="Areas &amp; tables" loading="lazy" width="1920" height="1080"><figcaption>Areas &amp; tables — click to enlarge</figcaption></figure></div><div class="scr has-img"><div><h3>Order captains</h3><p>The captains who take dine-in orders, the tables each one handles, and a personal code to sign in on a shared device or from the mobile app.</p></div><figure><img src="../images/en/resto-table-menu-dark.jpg" alt="Order captains" loading="lazy" width="1920" height="1080"><figcaption>Order captains — click to enlarge</figcaption></figure></div><div class="scr has-img"><div><h3>Reservations &amp; waitlist</h3><p>Table reservations by time and party size (a table cannot be booked twice for the same time), and a waitlist for walk-ins with how long each has waited.</p></div><figure><img src="../images/en/reservations-dark.jpg" alt="Reservations &amp; waitlist" loading="lazy" width="1920" height="1080"><figcaption>Reservations &amp; waitlist — click to enlarge</figcaption></figure></div></section><section class="sec" id="delivery"><div class="sec-head"><span class="tile"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/vehicle_truck_profile_24_regular.svg)"></i></span><div><h2>Delivery &amp; apps<small>5 screens</small></h2><p>Delivery from taking the order to settling with the driver, plus ordering apps and their settlement.</p></div></div><div class="scr has-img"><div><h3>Delivery dispatch</h3><p>The delivery board: orders in the kitchen, ready, and out with a driver — with zone, total and time; assign an order to an available driver in one click.</p><ul><li>Track the driver&#x27;s location from the mobile app.</li><li>Prepaid orders are marked.</li></ul></div><figure><img src="../images/en/delivery-dark.jpg" alt="Delivery dispatch" loading="lazy" width="1920" height="1080"><figcaption>Delivery dispatch — click to enlarge</figcaption></figure></div><div class="scr"><div><h3>Driver settlement</h3><p>A driver&#x27;s unsettled orders and how each was collected (cash, wallet, prepaid), the float and the driver&#x27;s share, then receiving and settling the amount.</p></div></div><div class="scr"><div><h3>Delivery zones</h3><p>Delivery zones and the fee of each, added automatically to delivery orders.</p></div></div><div class="scr"><div><h3>Ordering apps</h3><p>Apps like Talabat and HungerStation: commission %, how the menu is priced for them (same price / own list / price + %), and whether the app order number is required.</p></div></div><div class="scr"><div><h3>App settlement</h3><p>Each app&#x27;s orders in a period: what it owes you and its commission, then recording the transfer you received from it.</p></div></div></section><section class="sec" id="kitchen"><div class="sec-head"><span class="tile"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/food_24_regular.svg)"></i></span><div><h2>Kitchen<small>4 screens</small></h2><p>Getting orders to the kitchen, calling customers, and measuring preparation speed.</p></div></div><div class="scr has-img"><div><h3>Kitchen display</h3><p>Instead of paper: each order appears as a card per kitchen station, oldest first, in the order type colour with a big order number, the table or customer, and a timer that changes colour when late.</p><ul><li>Mark an item or the whole order as ready.</li><li>Additions and voids show clearly on the same card.</li></ul></div><figure><img src="../images/en/kitchen-dark.jpg" alt="Kitchen display" loading="lazy" width="1920" height="1080"><figcaption>Kitchen display — click to enlarge</figcaption></figure></div><div class="scr"><div><h3>Customer call screen</h3><p>A screen in the hall (on a second monitor) showing order numbers being prepared and ready for pickup, for take-away, drive-thru and apps.</p></div></div><div class="scr"><div><h3>Preparation times</h3><p>Average and longest preparation time per kitchen station and per item over a period.</p></div></div><div class="scr"><div><h3>Kitchen stations</h3><p>Kitchen stations (grill, pizza, drinks…), which menu categories send their items to each, and its printer.</p></div></div></section><section class="sec" id="menu"><div class="sec-head"><span class="tile"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/book_open_24_regular.svg)"></i></span><div><h2>Menu<small>4 screens</small></h2><p>Building the menu: categories, items with sizes, add-ons and recipes.</p></div></div><div class="scr has-img"><div><h3>Restaurant categories</h3><p>Main and sub menu categories with their order and colours as they appear on the sales screen.</p></div><figure><img src="../images/en/categories-dark.jpg" alt="Restaurant categories" loading="lazy" width="1920" height="1080"><figcaption>Restaurant categories — click to enlarge</figcaption></figure></div><div class="scr"><div><h3>Menu items</h3><p>Fast coding of menu items: each item with its sizes (small, medium, large) and the price of each, and a different price per order type or per app if you want.</p></div></div><div class="scr"><div><h3>Menus &amp; add-ons</h3><p>Menus (breakfast, lunch… with an optional time window), and the add-on groups linked to items — like a required «choose your sauce» and optional «extras» with their prices.</p></div></div><div class="scr"><div><h3>Recipes</h3><p>Each dish&#x27;s ingredients and quantities; selling the dish deducts them from stock, so you know the real cost of the dish and ingredient usage.</p></div></div></section><section class="sec" id="reports"><div class="sec-head"><span class="tile"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/data_bar_vertical_24_regular.svg)"></i></span><div><h2>Restaurant reports<small>21 screens</small></h2><p>Every report filters by period, searches in its columns, and prints on A4 or exports to Excel.</p></div></div><div class="scr has-img"><div><h3>Business intelligence</h3><p>The restaurant&#x27;s health index, why profit changed, sales trends and forecasts, food cost, and the menu matrix (stars and weak items) with recommendations.</p></div><figure><img src="../images/en/resto-analytics-dark.jpg" alt="Business intelligence" loading="lazy" width="1920" height="1080"><figcaption>Business intelligence — click to enlarge</figcaption></figure></div><div class="scr"><div><h3>Advanced intelligence centre</h3><p>Deeper analysis: risk and suspicious activity, demand forecasting, purchase needs, waste, kitchen performance, pricing and what-if.</p></div></div><div class="mini"><h3>Restaurant reports</h3><dl><div><dt>Restaurant sales</dt><dd>All invoices of the period by order type.</dd></div><div><dt>Shift invoices</dt><dd>The invoices of your open shift, or of the whole day with permission.</dd></div><div><dt>Restaurant returns</dt><dd>All returns with their reasons.</dd></div><div><dt>Item sales</dt><dd>Sales per item or category with returns, cost, profit and each one’s share.</dd></div><div><dt>Top items</dt><dd>Top items by quantity, revenue or profit — and the least sold.</dd></div><div><dt>Cashier reports</dt><dd>Each cashier&#x27;s or each shift&#x27;s work over the period.</dd></div><div><dt>Delivery reports</dt><dd>Each driver&#x27;s orders, times and collections.</dd></div><div><dt>Restaurant profit</dt><dd>Sales, cost and gross profit by day, order type, category or item.</dd></div><div><dt>Ingredients &amp; usage</dt><dd>Each ingredient&#x27;s purchases, usage in dishes, damage, balance and how many days it lasts.</dd></div><div><dt>Restaurant analytics</dt><dd>Sales by order type, app, table and captain; voids, discounts, hospitality and driver performance.</dd></div></dl></div><div class="mini"><h3>Shared analysis reports</h3><dl><div><dt>Sales times</dt><dd>Peak and quiet hours and days.</dd></div><div><dt>Period comparison</dt><dd>The period against the previous one or the same period last year.</dd></div><div><dt>Item analysis</dt><dd>ABC classes and each item&#x27;s share.</dd></div><div><dt>Discounts &amp; cancellations</dt><dd>Every discount, cancellation and edit, and who did it.</dd></div><div><dt>Edits &amp; deletions</dt><dd>Orders that were edited or deleted, with the items before and after.</dd></div><div><dt>Customer analysis</dt><dd>Who orders, how much and how often — and who stopped.</dd></div><div><dt>Payment methods</dt><dd>Money taken per account and on credit.</dd></div><div><dt>Shift closing report</dt><dd>Every shift with its figures, shortage and surplus.</dd></div><div><dt>Recipe usage</dt><dd>Ingredients consumed by the dishes sold.</dd></div></dl></div></section><section class="sec" id="resto-settings"><div class="sec-head"><span class="tile"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/settings_24_regular.svg)"></i></span><div><h2>Restaurant settings<small>4 screens</small></h2><p>Shape the restaurant to the way you work: order types, printing, and the look of the screen and receipts.</p></div></div><div class="scr"><div><h3>Restaurant settings</h3><p>The order types in use and each one’s number prefix, daily number reset, pricing per order type, guest count and minimum per guest, captain selection, and day-closing rules.</p></div></div><div class="scr"><div><h3>Restaurant print settings</h3><p>The printer of each user or the store default: the cashier printer and kitchen printing (cashier only / one printer / a printer per station), and the number of copies.</p></div></div><div class="scr has-img"><div><h3>Restaurant sales screen design</h3><p>What the sales screen shows and how: header info, helper buttons, the category column, and the size and look of item cards, with a preview.</p></div><figure><img src="../images/en/pos-layout-dark.jpg" alt="Restaurant sales screen design" loading="lazy" width="1920" height="1080"><figcaption>Restaurant sales screen design — click to enlarge</figcaption></figure></div><div class="scr has-img"><div><h3>Restaurant receipt design</h3><p>The look of every paper: the customer receipt, kitchen tickets (new / addition / void), the table check and the delivery slip, with a live preview.</p></div><figure><img src="../images/en/receipt-layout-dark.jpg" alt="Restaurant receipt design" loading="lazy" width="1920" height="1080"><figcaption>Restaurant receipt design — click to enlarge</figcaption></figure></div></section><section class="sec" id="shared"><div class="sec-head"><span class="tile"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/apps_24_regular.svg)"></i></span><div><h2>Sections shared with the retail system<small>9 screens</small></h2><p>These sections work in the restaurant exactly as in the retail system; their detailed guide is on the retail page.</p></div></div><div class="mini"><h3>Sections and what the restaurant uses them for</h3><dl><div><dt>Purchases</dt><dd>Buying ingredients from suppliers and returning them — they enter stock at moving-average cost.</dd></div><div><dt>Items</dt><dd>Ingredients and their units (kilo, litre, pack), plus promotions and discounts.</dd></div><div><dt>Inventory</dt><dd>Warehouses, transfers, stocktakes, damage, low ingredients and their expiry.</dd></div><div><dt>Customers</dt><dd>Customer data and delivery addresses, credit accounts and loyalty points.</dd></div><div><dt>Suppliers</dt><dd>Suppliers, their statements and payments to them.</dd></div><div><dt>Finance &amp; accounts</dt><dd>Cash boxes and banks, expenses, profit and loss, tax and e-invoicing.</dd></div><div><dt>Human resources</dt><dd>Employees, salaries, advances and barcode attendance.</dd></div><div><dt>Alerts</dt><dd>Low ingredients, approaching expiry and supplier payments.</dd></div><div><dt>Settings</dt><dd>Company details, tax, users with ready restaurant roles (cashier, supervisor, kitchen, captain), backup.</dd></div></dl></div><div class="note"><b>For details:</b> every screen of these sections is explained on the <a href="guide-retail.html" style="color:var(--accent);font-weight:600">retail system page</a>.</div></section>
+    </div>
+  </div>
+</main>
+<footer><div class="container inner"><span>User guide — updated with every new release</span><span>© 2026 TQ Store — <a href="https://wa.me/201067041806" target="_blank" rel="noopener">Chat on WhatsApp</a></span></div></footer>
+<a class="totop" href="#" aria-label="Back to top"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/arrow_up_24_regular.svg)"></i></a>
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+(function(){
+  var root=document.documentElement;
+  function apply(t){root.setAttribute('data-theme',t);var i=document.getElementById('themeIcon');if(i)i.style.setProperty('--i','url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/'+(t==='dark'?'weather_sunny':'weather_moon')+'_24_regular.svg)');}
+  var saved=null;try{saved=localStorage.getItem('tq-theme');}catch(e){}
+  apply(saved||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+  document.getElementById('themeBtn').addEventListener('click',function(){var t=root.getAttribute('data-theme')==='dark'?'light':'dark';apply(t);try{localStorage.setItem('tq-theme',t);}catch(e){}});
+  var lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+  document.querySelectorAll('.scr figure img').forEach(function(im){im.parentNode.addEventListener('click',function(){lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('on');});});
+  lb.addEventListener('click',function(){lb.classList.remove('on');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on');});
+  var links=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function spy(){var y=window.scrollY+120,cur=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i;});links.forEach(function(a,i){a.classList.toggle('on',i===cur);});}
+  window.addEventListener('scroll',spy,{passive:true});spy();
+})();
+</script>
+</body>
+</html>
