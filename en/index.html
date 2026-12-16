@@ -679,6 +679,7 @@ footer .links a { color: var(--text-2) !important; }
     <nav class="nav-links" id="navLinks" aria-label="Site sections">
       <a href="#tour">Tour</a>
       <a href="#restaurant">Restaurants</a>
+      <a href="#branches">Branches & call center</a>
       <a href="#modules">Modules</a>
       <a href="#highlights">Highlights</a>
       <a href="#gallery">Screens</a>
@@ -708,7 +709,7 @@ footer .links a { color: var(--text-2) !important; }
 <!-- ================================================================================================ HERO -->
 <section class="hero">
   <div class="container">
-    <a class="chip reveal" href="#new" style="text-decoration:none;color:inherit"><span class="dot"></span>Version 1.5.1 is out — multi-currency, fingerprint attendance and professional restaurant recipes</a>
+    <a class="chip reveal" href="#branches" style="text-decoration:none;color:inherit"><span class="dot"></span>Version 1.6.0 is out — branch management, call center, caller ID and the manager's phone</a>
     <h1 class="reveal">Run your whole store,<br><span class="grad">at cashier speed with accountant precision</span></h1>
     <p class="lead reveal">
       TQ Store is a complete system for supermarkets, retail shops, restaurants and cafés: barcode and touch selling, live stock, cash boxes, banks and e-wallets, shifts with a cash drawer per cashier, live reports and profit, and precise permissions on every screen — in a calm, fast interface that's easy on the cashier all day.
@@ -965,14 +966,137 @@ footer .links a { color: var(--text-2) !important; }
   </div>
 </section>
 
+<section id="branches" style="padding-top:40px">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/building_multiple_24_regular.svg)"></i>New in 1.6: branches &amp; call center</span>
+      <h2>All your branches in one place… and orders from one phone number</h2>
+      <p>A head office that sees every branch and sends it orders, a call center that hands delivery orders to the branches, the caller's number on the computer, and a phone for the manager — while every branch keeps working on its own even when the internet drops.</p>
+    </div>
+    <div class="spot reveal">
+      <div class="spot-text">
+        <span class="eyebrow"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/building_multiple_24_regular.svg)"></i>Head office</span>
+        <h3>One dashboard for every branch</h3>
+        <p>Sales, returns and expenses of every branch as they happen, with charts and branch comparison, plus compared or combined reports for all branches from the same screen.</p>
+        <ul class="checks">
+          <li><span class="tick"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/checkmark_24_regular.svg)"></i></span><span><b>Head-office-only computer</b> with its own password, or a working branch that hosts it.</span></li>
+          <li><span class="tick"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/checkmark_24_regular.svg)"></i></span><span>Last sync and last invoice of each branch, with a warning when one stops.</span></li>
+          <li><span class="tick"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/checkmark_24_regular.svg)"></i></span><span>Daily reports side by side, and restaurant reports for all branches.</span></li>
+        </ul>
+      </div>
+      <div class="spot-media"><div class="halo"></div><div class="frame"><img class="zoom" src="../images/en/hq-dashboard-dark.jpg" alt="Head office" loading="lazy" width="1920" height="1080"></div></div>
+    </div>
+    <div class="spot flip reveal">
+      <div class="spot-text">
+        <span class="eyebrow"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/send_24_regular.svg)"></i>Orders to branches</span>
+        <h3>Change prices and items in every branch at once</h3>
+        <p>New prices or a percentage, new items, stop an item, expenses, purchases, damage, transfers between branches at cost, and recipes — previewed before sending and tracked in every branch.</p>
+        <ul class="checks">
+          <li><span class="tick"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/checkmark_24_regular.svg)"></i></span><span>Items are matched by code, barcode or name.</span></li>
+          <li><span class="tick"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/checkmark_24_regular.svg)"></i></span><span>A closed branch applies the order as soon as it connects.</span></li>
+          <li><span class="tick"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/checkmark_24_regular.svg)"></i></span><span>A full log: who sent what, and when it was applied.</span></li>
+        </ul>
+      </div>
+      <div class="spot-media"><div class="halo"></div><div class="frame"><img class="zoom" src="../images/en/hq-orders-dark.jpg" alt="Orders to branches" loading="lazy" width="1920" height="1080"></div></div>
+    </div>
+    <div class="spot reveal">
+      <div class="spot-text">
+        <span class="eyebrow"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/headset_24_regular.svg)"></i>Call center</span>
+        <h3>A dedicated call center station for phone orders</h3>
+        <p>The agent signs in with a code and starts a shift, types the customer's number to see the name, address and last orders, picks the branch and the items from that branch's own menu and prices, and the order reaches the branch in seconds.</p>
+        <ul class="checks">
+          <li><span class="tick"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/checkmark_24_regular.svg)"></i></span><span><b>Full-screen</b> with large groups and items for touch.</span></li>
+          <li><span class="tick"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/checkmark_24_regular.svg)"></i></span><span>Each order's state in a clear colour: new, preparing, out, late.</span></li>
+          <li><span class="tick"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/checkmark_24_regular.svg)"></i></span><span>Call center reports per agent and per branch.</span></li>
+        </ul>
+      </div>
+      <div class="spot-media"><div class="halo"></div><div class="frame"><img class="zoom" src="../images/en/callcenter-dark.jpg" alt="Call center" loading="lazy" width="1920" height="1080"></div></div>
+    </div>
+    <div class="spot flip reveal">
+      <div class="spot-text">
+        <span class="eyebrow"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/mail_inbox_24_regular.svg)"></i>Receiving in the branch</span>
+        <h3>The branch accepts and sends to the kitchen in one tap</h3>
+        <p>On the branch's sales screen a notice shows the new order; the cashier sees the items, the bill and the address and accepts with Enter, or rejects with a ready-made reason that reaches the call center at once.</p>
+        <ul class="checks">
+          <li><span class="tick"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/checkmark_24_regular.svg)"></i></span><span>Counters for new orders and change requests.</span></li>
+          <li><span class="tick"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/checkmark_24_regular.svg)"></i></span><span>Ready rejection reasons, or type your own.</span></li>
+          <li><span class="tick"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/checkmark_24_regular.svg)"></i></span><span>If a branch is offline: block, queue or warn — your choice.</span></li>
+        </ul>
+      </div>
+      <div class="spot-media"><div class="halo"></div><div class="frame"><img class="zoom" src="../images/en/cc-inbox-dark.jpg" alt="Receiving in the branch" loading="lazy" width="1920" height="1080"></div></div>
+    </div>
+    <div class="spot reveal">
+      <div class="spot-text">
+        <span class="eyebrow"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/call_inbound_24_regular.svg)"></i>Caller ID</span>
+        <h3>The phone rings… and the customer is on screen</h3>
+        <p>The TQ Caller ID app on an Android phone holding the shop's SIM: when someone calls, their number, name and last orders appear on the cashier's or call center's computer, and one tap starts a delivery order.</p>
+        <ul class="checks">
+          <li><span class="tick"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/checkmark_24_regular.svg)"></i></span><span>Pair with a QR code, no complex setup.</span></li>
+          <li><span class="tick"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/checkmark_24_regular.svg)"></i></span><span>Call log with answered and missed calls.</span></li>
+          <li><span class="tick"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/checkmark_24_regular.svg)"></i></span><span>Works on the shop network without internet.</span></li>
+        </ul>
+      </div>
+      <div class="spot-media"><div class="halo"></div><div class="frame"><img class="zoom" src="../images/en/callerid-dark.jpg" alt="Caller ID" loading="lazy" width="1920" height="1080"></div></div>
+    </div>
+    <div class="spot flip reveal">
+      <div class="spot-text">
+        <span class="eyebrow"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/phone_24_regular.svg)"></i>Manager's phone</span>
+        <h3>Your branches in your pocket</h3>
+        <p>TQ Mobile 3.5 reads every branch's sales from the online server, sends price, expense and stop-item orders, and follows today's call center orders.</p>
+        <ul class="checks">
+          <li><span class="tick"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/checkmark_24_regular.svg)"></i></span><span>Pair by scanning a code from the head office.</span></li>
+          <li><span class="tick"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/checkmark_24_regular.svg)"></i></span><span>The server password is typed once and stored encrypted.</span></li>
+          <li><span class="tick"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/checkmark_24_regular.svg)"></i></span><span>Today, yesterday, last 7 days and the month.</span></li>
+        </ul>
+      </div>
+      <div class="spot-media"><div class="halo"></div><div class="frame"><img class="zoom" src="../images/en/manager-phone-dark.jpg" alt="Manager's phone" loading="lazy" width="1920" height="1080"></div></div>
+    </div>
+  </div>
+</section>
+
 <section id="new" style="padding-top:40px">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/sparkle_24_regular.svg)"></i>New in version 1.5.1</span>
+      <span class="eyebrow"><i class="ic" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/sparkle_24_regular.svg)"></i>New in version 1.6.0</span>
       <h2>The main additions in this version</h2>
       <p>Every addition here came from a real request by shop and restaurant owners — free for everyone with updates.</p>
     </div>
     <div class="modules">
+      <article class="card module reveal" style="--c:#0078d4;--c2:#4cc2ff">
+        <div class="head"><span class="tile"><i class="ic l" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/building_multiple_24_regular.svg)"></i></span><h3>Head office for branches</h3></div>
+        <p>A dashboard for all branches, compared and combined reports, and orders to branches for prices, items, expenses and transfers — previewed and tracked.</p>
+        <ul><li>Branches dashboard</li><li>Orders to branches</li><li>Combined reports</li></ul>
+      </article>
+      <article class="card module reveal" style="--c:#ca5010;--c2:#ffaa44">
+        <div class="head"><span class="tile"><i class="ic l" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/headset_24_regular.svg)"></i></span><h3>Call center for restaurant chains</h3></div>
+        <p>A dedicated call center station with agent sign-in and shifts; the order goes to the chosen branch, which accepts or rejects with a reason; with reports.</p>
+        <ul><li>Own station</li><li>Accept or reject</li><li>Reports</li></ul>
+      </article>
+      <article class="card module reveal" style="--c:#107c10;--c2:#6ccb5f">
+        <div class="head"><span class="tile"><i class="ic l" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/call_inbound_24_regular.svg)"></i></span><h3>Caller ID</h3></div>
+        <p>An Android app on a phone with the shop's SIM shows the caller's number and last orders on the computer as soon as the phone rings.</p>
+        <ul><li>Number and last orders</li><li>Call log</li><li>QR pairing</li></ul>
+      </article>
+      <article class="card module reveal" style="--c:#8764b8;--c2:#b4a0ff">
+        <div class="head"><span class="tile"><i class="ic l" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/phone_24_regular.svg)"></i></span><h3>Manager's phone</h3></div>
+        <p>Mobile app 3.5 follows every branch's sales, sends price and expense orders and follows the call center.</p>
+        <ul><li>All branches</li><li>Orders from the phone</li><li>Call center</li></ul>
+      </article>
+      <article class="card module reveal" style="--c:#0078d4;--c2:#4cc2ff">
+        <div class="head"><span class="tile"><i class="ic l" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/cloud_sync_24_regular.svg)"></i></span><h3>Faster, clearer cloud sync</h3></div>
+        <p>Set up the online server and upload all your data with a live progress bar while the program stays responsive. Bulk upload is much faster, you can stop and resume where you left off, and «Verify» compares every table between the shop and the server. A button deletes all online tables when you want to upload again from scratch.</p>
+        <ul><li>Live progress</li><li>Per-table verify</li><li>Stop and resume</li></ul>
+      </article>
+      <article class="card module reveal" style="--c:#107c10;--c2:#6ccb5f">
+        <div class="head"><span class="tile"><i class="ic l" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/cloud_arrow_up_24_regular.svg)"></i></span><h3>Backups to Google Drive</h3></div>
+        <p>Connect a Google account once and backups upload automatically to Google Drive, into the program's own folder, keeping only the number of copies you choose. The desktop-folder method is still there beside it.</p>
+        <ul><li>Automatic upload</li><li>Your Google account</li><li>Keeps the latest copies</li></ul>
+      </article>
+      <article class="card module reveal" style="--c:#ca5010;--c2:#ffaa44">
+        <div class="head"><span class="tile"><i class="ic l" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/phone_laptop_24_regular.svg)"></i></span><h3>The mobile app from anywhere</h3></div>
+        <p>Mobile app 3.4 can reach the shop through the same online server, with no ports to open. When the shop PC is off, it shows sales, invoices, items and stock from the online copy.</p>
+        <ul><li>No open ports</li><li>Encrypted connection</li><li>Online copy</li></ul>
+      </article>
       <article class="card module reveal" style="--c:#107c10;--c2:#6ccb5f">
         <div class="head"><span class="tile"><i class="ic l" style="--i:url(https://cdn.jsdelivr.net/npm/@fluentui/svg-icons@1.1.292/icons/document_table_arrow_right_24_regular.svg)"></i></span><h3>Excel import and easier tax</h3></div>
         <p>Import your items from Excel: quantities are posted as opening stock in the warehouse you choose, and you say whether the file’s prices include tax. Tax applies to every item with one switch, or only to the items you mark.</p>
@@ -1305,7 +1429,7 @@ footer .links a { color: var(--text-2) !important; }
       <div class="dl-card">
         <div class="file"><img src="../images/logo.png" alt=""><div><b>TQStore-Setup.exe</b><span>64-bit Windows installer · about 105 MB</span></div></div>
         <dl>
-          <dt>Version</dt><dd>1.5.1</dd>
+          <dt>Version</dt><dd>1.6.0</dd>
           <dt>Supports</dt><dd>Windows 10 (1809+) and Windows 11 — x64</dd>
           <dt>Includes</dt><dd>The program, the database (for the server), the required components</dd>
           <dt>Language</dt><dd>Arabic and English</dd>
@@ -1525,6 +1649,12 @@ footer .links a { color: var(--text-2) !important; }
 
   /* ---------------- gallery ---------------- */
   var shots = [
+    ['hq-dashboard', 'Head office', 'Every branch on one dashboard'],
+    ['hq-orders', 'Orders to branches', 'Prices and items for all branches'],
+    ['callcenter', 'Call center', 'Phone orders to the branches'],
+    ['cc-inbox', 'Receiving a call center order', 'The branch accepts or rejects'],
+    ['callerid', 'Caller ID', 'The customer on screen as it rings'],
+    ['manager-phone', 'Manager\'s phone', 'Your branches in your pocket'],
     ['resto-home', 'Restaurant home', 'Today\'s figures and quick access'],
     ['resto-pos', 'Restaurant sales screen', 'Dine-in, take-away, delivery'],
     ['resto-floor', 'Tables', 'Every table\'s state, live'],
