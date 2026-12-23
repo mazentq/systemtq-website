@@ -211,7 +211,7 @@ p { margin: 0; }
   transition: border-color .3s, background .3s;
 }
 .nav.scrolled { border-bottom-color: var(--divider); }
-.nav .inner { height: 64px; display: flex; align-items: center; gap: 24px; }
+.nav .inner { width: min(1680px, 100% - 40px); height: 64px; display: flex; align-items: center; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--text) !important; font-weight: 700; font-size: 18px; }
 .brand img { width: 34px; height: 34px; border-radius: 8px; box-shadow: 0 4px 12px -4px rgba(0, 95, 184, .6); }
 .brand small { display: block; font-weight: 400; font-size: 12px; color: var(--text-3); line-height: 1.2; }
@@ -224,7 +224,7 @@ p { margin: 0; }
 }
 .nav-links a { white-space: nowrap; }
 .brand { flex-shrink: 0; white-space: nowrap; }
-@media (max-width: 1500px) { .nav-links a { padding-inline: 9px; } }
+@media (max-width: 1680px) { .nav .inner { gap: 14px; } .nav-links { gap: 0; } .nav-links a { padding-inline: 8px; font-size: 14px; } }
 .nav-links a:hover { background: var(--card-hover); color: var(--text) !important; }
 .nav-links a.active { color: var(--text) !important; }
 .nav-links a.active::after {
@@ -233,7 +233,8 @@ p { margin: 0; }
 .nav-actions { display: flex; align-items: center; gap: 8px; }
 .menu-btn { display: none; }
 
-@media (max-width: 1280px) {
+/* too many links for one line: the menu button (language and download stay in the bar down to 1280) */
+@media (max-width: 1540px) {
   .nav-links {
     position: fixed; top: 64px; inset-inline: 12px;
     flex-direction: column; padding: 8px;
@@ -247,6 +248,9 @@ p { margin: 0; }
   .nav-links a { padding: 12px 14px; }
   .nav-links a.active::after { inset-inline: auto 0; top: 30%; bottom: 30%; width: 3px; height: auto; }
   .menu-btn { display: inline-flex; }
+  .nav-actions { margin-inline-start: auto; }
+}
+@media (max-width: 1280px) {
   .nav .hide-sm { display: none; }
   .nav-links .lang-link { display: block !important; }
 }
